@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'assets/social-preview.svg'
+      - 'assets/workspace.png'
 
 jobs:
   build:
@@ -13,8 +14,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Inkscape
-        run: sudo apt-get update && sudo apt-get install -y inkscape
+      - name: Install Inkscape and Korean fonts
+        run: sudo apt-get update && sudo apt-get install -y inkscape fonts-noto-cjk
 
       - name: Render SVG to PNG
         run: |
